@@ -1,12 +1,14 @@
 {
-  "name": "node-express-typescript-starter",
+  "name": "hotel-service",
   "version": "1.0.0",
   "description": "",
   "main": "server.js",
   "scripts": {
     "dev": "nodemon src/server.ts",
     "build": "npx tsc",
-    "start": "ts-node src/server.ts"
+    "start": "ts-node src/server.ts",
+    "migrate": "sequelize-cli db:migrate",
+    "rollback": "sequelize-cli db:migrate:undo"
   },
   "keywords": [],
   "author": "",
@@ -14,6 +16,8 @@
   "dependencies": {
     "dotenv": "^17.2.3",
     "express": "^5.2.1",
+    "mysql2": "^3.16.2",
+    "sequelize": "^6.37.7",
     "uuid": "^13.0.0",
     "winston": "^3.19.0",
     "winston-daily-rotate-file": "^5.0.0",
@@ -23,6 +27,7 @@
     "@types/express": "^5.0.6",
     "@types/node": "^25.1.0",
     "nodemon": "^3.1.11",
+    "sequelize-cli": "^6.6.5",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3"
   }

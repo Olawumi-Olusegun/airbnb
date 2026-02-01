@@ -4,6 +4,7 @@ import apiRoutes from './routes';
 import { appErrorHandler, errorHandler } from './middlewares/error.middleware';
 import { logger } from './config/logger';
 import { attachCorrelationMiddleware } from './middlewares/correlation.middleware';
+import sequelize from './db/models/sequelize';
 
 const app: Express = express();
 
@@ -16,9 +17,10 @@ app.use('/api', apiRoutes);
 app.use(appErrorHandler);
 app.use(errorHandler);
 
-app.listen(serverConfig.PORT, () => {
+app.listen(serverConfig.PORT, async() => {
   console.log(`Server is running on port ${serverConfig.PORT}`);
-  logger.info(`Server started on port ${serverConfig.PORT}`); 
-});
+  logger.info(`Server started on port ${serverConfig.PORT}`);
+  await sequelize.authenticate();
+  logger.info('Database connection established successfully.')});
 
 export default app;
