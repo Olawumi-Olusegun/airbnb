@@ -12,6 +12,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.use(attachCorrelationMiddleware);
+
 app.use('/api', apiRoutes);
 
 app.use(appErrorHandler);

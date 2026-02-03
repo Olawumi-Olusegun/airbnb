@@ -1,3 +1,4 @@
+import { StatusCodes } from "http-status-codes";
 
 export interface AppError extends Error {
   statusCode: number;
@@ -9,7 +10,7 @@ export class InternalServerError implements AppError {
     public readonly name: string = 'InternalServerError';
 
     constructor(message: string = 'Internal Server Error') {
-        this.statusCode = 500;
+        this.statusCode = StatusCodes.INTERNAL_SERVER_ERROR;
         this.message = message;
         this.name = 'InternalServerError';
     }
@@ -21,7 +22,7 @@ export class NotFoundError implements AppError {
     public readonly name: string = 'NotFoundError';
 
     constructor(message: string = 'Resource Not Found') {
-        this.statusCode = 404;
+        this.statusCode = StatusCodes.NOT_FOUND;
         this.message = message;
         this.name = 'NotFoundError';
     }
@@ -33,7 +34,7 @@ export class BadRequestError implements AppError {
     public readonly name: string = 'BadRequestError';
 
     constructor(message: string = 'Bad Request') {
-        this.statusCode = 400;
+        this.statusCode = StatusCodes.BAD_REQUEST;
         this.message = message;
         this.name = 'BadRequestError';
     }

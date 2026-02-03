@@ -5,9 +5,10 @@ class Hotel extends Model<InferAttributes<Hotel>, InferCreationAttributes<Hotel>
     declare id: CreationOptional<number>;
     declare name: string;
     declare address: string;
-    declare rating: number;
-    declare rating_count: number;
+    declare rating?: number;
+    declare rating_count?: number;
     declare location: string;
+    declare deletedAt: CreationOptional<Date | null>;
     declare createdAt: CreationOptional<Date>;
     declare updatedAt: CreationOptional<Date>;
 }
@@ -45,7 +46,11 @@ Hotel.init({
     updatedAt: {
         type: "DATETIME",
         defaultValue: new Date(),       
-    }
+    },
+    deletedAt: {
+        type: "DATETIME",
+        allowNull: true,
+    },
 }, {
     tableName: "hotels",
     sequelize: sequelize,
